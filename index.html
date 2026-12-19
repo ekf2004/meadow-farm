@@ -287,7 +287,7 @@ figure{margin:0}
     views.forEach(function(v,k){v.classList.toggle('on',k===i)});
     btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});}
   function stop(){clearInterval(timer);timer=null;play.textContent='Play';}
-  function start(){if(timer)return;play.textContent='Pause';timer=setInterval(function(){show(i+1)},4200);}
+  function start(){if(timer)return;play.textContent='Pause';timer=setInterval(function(){show(i+1)},8000);}
   play.addEventListener('click',function(){if(timer){stop()}else{show(i+1);start()}});
   btns.forEach(function(b){b.addEventListener('click',function(){stop();show(+b.dataset.av)})});
   if(!still)start();
