@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Meadow Farm</title>
-<meta name="claude:search" content="A short illustrated history of Meadow Farm, the 600-acre Hollins estate in East Islip, Long Island, and the land under Sheep Pasture Lane. Readers scroll through the story of banker H.B. Hollins, golfer Marion Hollins, a detailed sketch map of the estate, a 1970 aerial photograph, a time-lapse of aerial views from 2001 to 2026, a timeline, and large photographs of what still stands today that open full screen. Quiet, bookish local-history page.">
+<meta name="claude:search" content="A short illustrated history of Meadow Farm, the 600-acre Hollins estate in East Islip, Long Island, and the land under Sheep Pasture Lane. Readers scroll through the story of banker H.B. Hollins, golfer Marion Hollins, a detailed sketch map of the estate, a 1970 aerial photograph that alternates with a closer view, a time-lapse of aerial views from 2001 to 2026, a timeline, and large photographs of what still stands today that open full screen. Quiet, bookish local-history page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -226,7 +226,11 @@ h1 em{font-style:italic;font-weight:400}
 </section>
 
 <style>
-.aerial{margin:20px 0 0;border:1px solid var(--rule);background:#111}
+.aerial{margin:20px 0 0;border:1px solid var(--rule);background:#111;padding:6px}
+.av-frames{position:relative;aspect-ratio:1100/1096;overflow:hidden}
+.av{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.6s ease}
+.av.on{opacity:1}
+.aerial #aerial-play{margin-right:auto;min-width:84px}
 .aerial text{font-family:var(--display);font-size:36px;font-weight:600;letter-spacing:.4px;fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.85);stroke-width:6px;stroke-linejoin:round}
 .aerial .wtr{font-style:italic;font-weight:500}
 .aerial .site{font-size:40px;fill:#f3d48a}
@@ -236,24 +240,58 @@ figure{margin:0}
 <section>
   <p class="eyebrow">From the air</p>
   <h2>The neighborhood in 1970</h2>
-  <p>By 1970 the estate had been house lots for a generation and The Moorings was going up on the old waterfront. This survey frame catches the eastern side of the story: Heckscher State Park, the Connetquot River, and East Islip at lower left, where the ring marks the Meadow Farm site.</p>
+  <p>By 1970 the estate had been house lots for a generation and The Moorings was going up on the old waterfront. This survey frame catches the eastern side of the story: Heckscher State Park, the Connetquot River, and East Islip at lower left, where the ring marks the Meadow Farm site. The picture alternates between the whole frame and a closer look at that corner.</p>
   <figure>
-    <div class="aerial">
-      <svg viewBox="0 0 1100 1096" role="img" aria-label="Aerial photograph from May 1970 showing Heckscher State Park, the Connetquot River and East Islip, with the Meadow Farm site ringed at lower left">
-        <image href="aerial-1970.jpg" width="1100" height="1096"/>
-        <g text-anchor="middle">
-          <text x="420" y="872">Heckscher State Park</text>
-          <text class="wtr" x="760" y="900">Great South Bay</text>
-          <text class="wtr" x="470" y="470">Connetquot River</text>
-          <text x="150" y="640">East Islip</text>
-          <circle cx="95" cy="738" r="20" fill="none" stroke="#000" stroke-width="7" opacity=".7"/>
-          <circle cx="95" cy="738" r="20" fill="none" stroke="#f3d48a" stroke-width="3.5"/>
-          <text class="site" x="128" y="751" text-anchor="start">Meadow Farm</text>
-        </g>
-      </svg>
+    <div class="aerial" id="aerial">
+      <div class="av-frames">
+        <svg class="av on" viewBox="0 0 1100 1096" role="img" aria-label="Aerial photograph from May 1970 showing Heckscher State Park, the Connetquot River and East Islip, with the Meadow Farm site ringed at lower left">
+          <image href="aerial-1970.jpg" width="1100" height="1096"/>
+          <rect x="3" y="548" width="547" height="545" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="10 8" opacity=".75"/>
+          <g text-anchor="middle">
+            <text x="420" y="872">Heckscher State Park</text>
+            <text class="wtr" x="760" y="900">Great South Bay</text>
+            <text class="wtr" x="470" y="470">Connetquot River</text>
+            <text x="150" y="640">East Islip</text>
+            <circle cx="95" cy="738" r="20" fill="none" stroke="#000" stroke-width="7" opacity=".7"/>
+            <circle cx="95" cy="738" r="20" fill="none" stroke="#f3d48a" stroke-width="3.5"/>
+            <text class="site" x="128" y="751" text-anchor="start">Meadow Farm</text>
+          </g>
+        </svg>
+        <svg class="av" viewBox="0 0 1100 1096" role="img" aria-label="The lower-left quarter of the same 1970 photograph, enlarged: East Islip, the Meadow Farm site and Heckscher State Park">
+          <image href="aerial-1970-zoom.jpg" width="1100" height="1096"/>
+          <g text-anchor="middle">
+            <text x="300" y="184">East Islip</text>
+            <text x="820" y="650">Heckscher State Park</text>
+            <text class="wtr" x="720" y="1020">Great South Bay</text>
+            <circle cx="190" cy="380" r="36" fill="none" stroke="#000" stroke-width="8" opacity=".7"/>
+            <circle cx="190" cy="380" r="36" fill="none" stroke="#f3d48a" stroke-width="4"/>
+            <text class="site" x="244" y="394" text-anchor="start">Meadow Farm</text>
+          </g>
+        </svg>
+      </div>
+      <div class="ctl">
+        <button type="button" id="aerial-play">Play</button>
+        <button type="button" id="aerial-full" data-av="0" aria-pressed="true">Whole frame</button>
+        <button type="button" id="aerial-zoom" data-av="1" aria-pressed="false">Closer</button>
+      </div>
     </div>
-    <figcaption>Aerial survey photograph, May 30, 1970. Long Island Black and White Aerial Photographs Collection, Stony Brook University Libraries. Labels added.</figcaption>
+    <figcaption>Aerial survey photograph, May 30, 1970. Long Island Black and White Aerial Photographs Collection, Stony Brook University Libraries. The dashed box marks the quarter shown in the closer view. Labels added.</figcaption>
   </figure>
+<script>
+(function(){
+  var box=document.getElementById('aerial');if(!box)return;
+  var views=box.querySelectorAll('.av'),btns=box.querySelectorAll('[data-av]'),play=document.getElementById('aerial-play');
+  var i=0,timer=null,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){i=n%views.length;
+    views.forEach(function(v,k){v.classList.toggle('on',k===i)});
+    btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});}
+  function stop(){clearInterval(timer);timer=null;play.textContent='Play';}
+  function start(){if(timer)return;play.textContent='Pause';timer=setInterval(function(){show(i+1)},4200);}
+  play.addEventListener('click',function(){if(timer){stop()}else{show(i+1);start()}});
+  btns.forEach(function(b){b.addEventListener('click',function(){stop();show(+b.dataset.av)})});
+  if(!still)start();
+})();
+</script>
 </section>
 
 <style>
