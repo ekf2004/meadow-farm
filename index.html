@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Meadow Farm</title>
-<meta name="claude:search" content="A short illustrated history of Meadow Farm, the 600-acre Hollins estate in East Islip, Long Island, and the land under Sheep Pasture Lane. Readers scroll through the story of banker H.B. Hollins, golfer Marion Hollins, a detailed sketch map of the estate, a 1970 aerial photograph, a time-lapse of aerial views from 2001 to 2026, a timeline, and photographs of what still stands today. Quiet, bookish local-history page.">
+<meta name="claude:search" content="A short illustrated history of Meadow Farm, the 600-acre Hollins estate in East Islip, Long Island, and the land under Sheep Pasture Lane. Readers scroll through the story of banker H.B. Hollins, golfer Marion Hollins, a detailed sketch map of the estate, a 1970 aerial photograph, a time-lapse of aerial views from 2001 to 2026, a timeline, and large photographs of what still stands today that open full screen. Quiet, bookish local-history page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +36,7 @@ svg{max-width:100%;height:auto;display:block}
 <style>
 .mast{margin:0}
 .mast-img{position:relative;margin:0;height:clamp(360px,58vw,680px);overflow:hidden;background:#1a211d}
-.mast-img img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;display:block;animation:settle 2.4s cubic-bezier(.2,.6,.2,1) both}
+.mast-img img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block;animation:settle 2.4s cubic-bezier(.2,.6,.2,1) both}
 .mast-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,13,.18) 0%,rgba(10,16,13,0) 30%,rgba(10,16,13,.28) 62%,rgba(10,16,13,.82) 100%)}
 .mast-title{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:0 20px clamp(20px,4vw,40px)}
 .mast-title>div{max-width:720px;margin:0 auto;animation:rise 1.1s .25s cubic-bezier(.2,.6,.2,1) both}
@@ -57,7 +57,7 @@ h1 em{font-style:italic;font-weight:400}
 </style>
 <header class="mast">
   <figure class="mast-img">
-    <img src="clocktower.jpg" alt="Open iron gates and a paved drive leading under tall trees to the old estate stable, a shingled house with a brick clock tower" width="1400" height="889">
+    <img src="gates.jpg" alt="Old brick gate piers with pointed caps and iron gates on either side of a narrow tree-lined lane, with a low brick wall running off to each side" width="2400" height="1141">
     <div class="mast-title"><div>
       <p class="place"><span></span>East Islip, New York</p>
       <h1>Meadow <em>Farm</em></h1>
@@ -71,7 +71,7 @@ h1 em{font-style:italic;font-weight:400}
       <div><dt>Family</dt><dd>Hollins</dd></div>
     </dl>
   </div>
-  <p class="mast-credit">Above: the estate's stable and clock tower as they stand today. Photograph from a real-estate listing.</p>
+  <p class="mast-credit">Above: the estate's original gates at Hollins Lane, once the private drive to the mansion. Image: Google Street View.</p>
 </header>
 <main>
 
@@ -373,50 +373,66 @@ figure{margin:0}
 </script>
 
 <style>
-.feature{margin:20px 0 0;background:var(--surface);border:1px solid var(--rule)}
-.feature img,.card img{display:block;width:100%;height:auto}
-.feature div{padding:18px 20px 8px}
-.feature h3{font-size:1.7rem;margin-bottom:.35rem}
-.card h3{font-size:1.35rem;margin-bottom:.35rem}
-.credit{font-size:.75rem;color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.card{background:var(--surface);border:1px solid var(--rule);display:flex;flex-direction:column}
-.card svg{width:100%;background:var(--bg);border-bottom:1px solid var(--rule)}
-.card img{aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--rule)}
-.card div{padding:16px 18px 6px}
-.card p{font-size:1rem;line-height:1.45}
-.feature p{font-size:1.08rem;line-height:1.5}
-.card .credit,.feature .credit{font-size:.75rem}
-.ln{fill:var(--surface);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.dk{fill:var(--ink)} .gd{fill:var(--meadow)}
-@media (max-width:680px){.cards{grid-template-columns:1fr}}
+.shots{margin-top:24px}
+.shot{width:min(1040px,100vw - 40px);margin:0 0 48px 50%;transform:translateX(-50%)}
+.shot:last-child{margin-bottom:0}
+.zoom{display:block;position:relative;width:100%;padding:0;border:0;background:#111;cursor:zoom-in;overflow:hidden}
+.zoom img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.zoom:hover img{transform:scale(1.015)}
+.zoom:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.zoom span{position:absolute;right:14px;bottom:14px;font:500 .68rem var(--label);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(10,16,13,.62);padding:7px 12px;border-radius:999px}
+.shot figcaption{max-width:680px;margin:16px auto 0;font-family:var(--body);font-size:1.1rem;line-height:1.5;color:var(--ink)}
+.shot h3{font-size:1.9rem;margin-bottom:.3rem}
+.shot p{margin:0 0 .4em}
+.credit{font:400 .75rem var(--label);color:var(--muted)}
+.lb{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:rgba(8,12,10,.94);color:#fff}
+.lb::backdrop{background:rgba(8,12,10,.94)}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:zoom-out}
+.lb img{max-width:96vw;max-height:84vh;width:auto;height:auto;object-fit:contain}
+.lb p{margin:0;padding:0 20px;font:400 .85rem var(--label);color:rgba(255,255,255,.8);text-align:center}
+.lb button{position:absolute;top:14px;right:14px;font:500 .75rem var(--label);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;cursor:pointer}
+.lb button:focus-visible{outline:2px solid #d6ad5c;outline-offset:2px}
 </style>
 <section>
   <p class="eyebrow">Still standing</p>
   <h2>What you can see today</h2>
-  <div class="cards">
-    <article class="card">
-      <img src="stable.jpg" alt="A shingled house with dormers and a brick tower with a pointed roof, seen across a lawn under tall trees" width="1100" height="631">
-      <div><h3>The stable and clock tower</h3><p>The estate's horses and carriages were kept here. The stable block is now a private house on Blackmore Lane, and its brick tower still rises above the roofline, about two hundred yards from our front door.</p><p class="credit">Photograph from a real-estate listing.</p></div>
-    </article>
-    <article class="card">
-      <img src="gates.jpg" alt="Old brick gate piers with pointed caps and iron gates on either side of a narrow tree-lined lane, with a low brick wall running off to each side" width="1500" height="639">
-      <div><h3>The gates at Hollins Lane</h3><p>The estate's brick piers, iron gates and garden wall still frame the entrance. Hollins Lane was the private drive that led to the mansion.</p><p class="credit">Image: Google Street View.</p></div>
-    </article>
-    <article class="card">
-      <img src="blackmore-road.jpg" alt="Autumn trees, a weathered wooden sign and a fence at the edge of a wooded lot on Blackmore Lane" width="1400" height="695">
-      <div><h3>Blackmore Lane from the road</h3><p>The old stable grounds as a passerby sees them: tall trees, a weathered sign, and open land behind. Much of the estate looked like this.</p><p class="credit">Image: Google Street View.</p></div>
-    </article>
+  <p>Three views from the neighborhood as it is now. Select any photograph to see it larger. The estate's original gates, shown at the top of this page, still stand at the head of Hollins Lane.</p>
+  <div class="shots">
+    <figure class="shot">
+      <button type="button" class="zoom" id="zoom-tower" data-cap="The stable and clock tower, Blackmore Lane. Photograph from a real-estate listing.">
+        <img src="clocktower.jpg" alt="Open iron gates and a paved drive leading under tall trees to the old estate stable, a shingled house with a brick clock tower" width="1678" height="1066"><span>Enlarge</span>
+      </button>
+      <figcaption><h3>The stable and clock tower</h3><p>The estate's horses and carriages were kept here. The stable block is now a private house on Blackmore Lane, and its brick tower still rises above the roofline, about two hundred yards from our front door.</p><p class="credit">Photograph from a real-estate listing.</p></figcaption>
+    </figure>
+    <figure class="shot">
+      <button type="button" class="zoom" id="zoom-road" data-cap="Blackmore Lane from the road. Image: Google Street View.">
+        <img src="blackmore-road.jpg" alt="Autumn trees, a weathered wooden sign and a fence at the edge of a wooded lot on Blackmore Lane" width="2000" height="993"><span>Enlarge</span>
+      </button>
+      <figcaption><h3>Blackmore Lane from the road</h3><p>The old stable grounds as a passerby sees them: tall trees, a weathered sign, and open land behind. Much of the estate looked like this.</p><p class="credit">Image: Google Street View.</p></figcaption>
+    </figure>
+    <figure class="shot">
+      <button type="button" class="zoom" id="zoom-house" data-cap="Our house, 7 Sheep Pasture Lane.">
+        <img src="our-house.jpg" alt="A dark charcoal modern farmhouse with a deep covered front porch, black-framed windows, three dormers and a tall gable, with a brass number 7 by the door" width="2000" height="1266"><span>Enlarge</span>
+      </button>
+      <figcaption><h3>Our house, 7 Sheep Pasture Lane</h3><p>Built in 2021–22 on the grounds of the Hollins farmhouse, a short walk from the old stable. The mansion stood about a third of a mile south, toward the bay.</p></figcaption>
+    </figure>
   </div>
-  <article class="feature">
-    <img src="our-house.jpg" alt="A dark charcoal modern farmhouse with a deep covered front porch, black-framed windows, three dormers and a tall gable, with a brass number 7 by the door" width="1500" height="949">
-    <div>
-      <h3>Our house, 7 Sheep Pasture Lane</h3>
-      <p>Built in 2021–22 on the grounds of the Hollins farmhouse, a short walk from the old stable. The mansion stood about a third of a mile south, toward the bay.</p>
-    </div>
-  </article>
-  <p class="note" style="margin-top:14px">The stable is a private home, so please enjoy it from the road.</p>
+  <p class="note" style="margin-top:28px">The stable is a private home, so please enjoy it from the road.</p>
 </section>
+<dialog class="lb" id="lb" aria-label="Enlarged photograph">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb');if(!lb||!lb.showModal)return;
+  var img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap');
+  document.querySelectorAll('.zoom').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.querySelector('img');img.src=t.currentSrc||t.src;img.alt=t.alt;cap.textContent=b.dataset.cap||'';lb.showModal();});});
+  lb.addEventListener('click',function(){lb.close()});
+})();
+</script>
 
 <section>
   <p class="eyebrow">People always ask</p>
